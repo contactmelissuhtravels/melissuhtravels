@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Melissa Guzman — Travel UGC</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F8F4EE;
+    --warm-white: #FDFBF8;
+    --gold: #B8965A;
+    --gold-light: #D4B07A;
+    --dark: #1A1714;
+    --mid: #3D3530;
+    --muted: #8A7F76;
+    --border: rgba(184,150,90,0.25);
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'Jost', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--warm-white);
+    color: var(--dark);
+    font-family: var(--font-body);
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 3rem;
+    background: rgba(253,251,248,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 0.5px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    color: var(--dark);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(160deg, #F0E8DA 0%, var(--warm-white) 50%, #EEE8F0 100%);
+    z-index: 0;
+  }
+  .hero-ornament {
+    position: absolute; top: 12%; right: 8%;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    border: 0.5px solid rgba(184,150,90,0.15);
+    z-index: 0;
+  }
+  .hero-ornament::after {
+    content: '';
+    position: absolute; inset: 20px;
+    border-radius: 50%;
+    border: 0.5px solid rgba(184,150,90,0.1);
+  }
+  .hero-ornament-2 {
+    position: absolute; bottom: 15%; left: 5%;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    border: 0.5px solid rgba(184,150,90,0.12);
+    z-index: 0;
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 700px; }
+  .hero-eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 8vw, 6.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    color: var(--dark);
+    margin-bottom: 0.25rem;
+  }
+  .hero-title em { font-style: italic; color: var(--gold); }
+  .hero-sub {
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 2.5vw, 1.7rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--muted);
+    margin-bottom: 2rem;
+  }
+  .hero-desc {
+    font-size: 0.9rem;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    max-width: 420px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.8;
+  }
+  .hero-cta-row { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-block;
+    padding: 0.85rem 2.5rem;
+    background: var(--gold);
+    color: var(--warm-white);
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-outline {
+    display: inline-block;
+    padding: 0.85rem 2.5rem;
+    background: transparent;
+    color: var(--mid);
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 0.5px solid var(--border);
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  section { padding: 6rem 3rem; max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--dark);
+    margin-bottom: 1.25rem;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+  .section-body {
+    font-size: 0.9rem;
+    color: var(--muted);
+    max-width: 520px;
+    line-height: 1.9;
+  }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 0.5px solid var(--border);
+    margin-top: 3.5rem;
+  }
+  .stat-box {
+    background: var(--warm-white);
+    padding: 2.5rem 2rem;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 2.8rem;
+    font-weight: 300;
+    color: var(--dark);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .stat-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: var(--border);
+    margin-top: 3.5rem;
+  }
+  .portfolio-item {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4/5;
+    background: var(--cream);
+  }
+  .portfolio-item.large { grid-row: span 2; aspect-ratio: auto; }
+  .portfolio-placeholder {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 0.75rem;
+    padding: 2rem;
+    text-align: center;
+  }
+  .placeholder-icon {
+    width: 36px; height: 36px;
+    border: 0.5px solid var(--border);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold);
+    font-size: 0.7rem;
+  }
+  .placeholder-tag {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .placeholder-location {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--mid);
+  }
+  .portfolio-overlay {
+    position: absolute; inset: 0;
+    background: rgba(26,23,20,0);
+    transition: background 0.3s;
+    display: flex; align-items: flex-end;
+    padding: 1.5rem;
+  }
+  .portfolio-item:hover .portfolio-overlay { background: rgba(26,23,20,0.55); }
+  .overlay-text {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.3s, transform 0.3s;
+  }
+  .portfolio-item:hover .overlay-text { opacity: 1; transform: translateY(0); }
+  .overlay-title {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-style: italic;
+    color: var(--cream);
+    display: block;
+  }
+  .overlay-sub {
+    font-size: 0.6rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5px;
+    background: var(--border);
+    margin-top: 3.5rem;
+    border: 0.5px solid var(--border);
+  }
+  .service-card {
+    background: var(--warm-white);
+    padding: 2.75rem 2.25rem;
+    transition: background 0.2s;
+  }
+  .service-card:hover { background: var(--cream); }
+  .service-num {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--border);
+    line-height: 1;
+    margin-bottom: 1.25rem;
+  }
+  .service-title {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--dark);
+    margin-bottom: 0.75rem;
+  }
+  .service-desc {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.85;
+  }
+
+  .brands-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5px;
+    background: var(--border);
+    border: 0.5px solid var(--border);
+    margin-top: 3rem;
+  }
+  .brand-pill {
+    background: var(--warm-white);
+    padding: 1.25rem 2.5rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+    flex: 1;
+    text-align: center;
+    min-width: 140px;
+    transition: color 0.2s, background 0.2s;
+  }
+  .brand-pill:hover { color: var(--gold); background: var(--cream); }
+
+  .media-kit-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    background: var(--border);
+    border: 0.5px solid var(--border);
+    margin-top: 3.5rem;
+  }
+  .kit-left {
+    background: var(--dark);
+    padding: 4rem 3rem;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .kit-title {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+  }
+  .kit-title em { font-style: italic; color: var(--gold-light); }
+  .kit-desc {
+    font-size: 0.82rem;
+    color: rgba(248,244,238,0.55);
+    line-height: 1.85;
+    margin-bottom: 2.5rem;
+  }
+  .kit-includes { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .kit-includes li {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    color: rgba(248,244,238,0.6);
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .kit-includes li::before { content: '—'; color: var(--gold); font-size: 0.9rem; }
+  .kit-right {
+    background: var(--cream);
+    padding: 4rem 3rem;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .kit-form-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+    display: block;
+  }
+  .kit-input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 300;
+    background: var(--warm-white);
+    border: 0.5px solid rgba(184,150,90,0.3);
+    color: var(--dark);
+    outline: none;
+    margin-bottom: 1.25rem;
+    transition: border-color 0.2s;
+    border-radius: 0;
+    -webkit-appearance: none;
+  }
+  .kit-input:focus { border-color: var(--gold); }
+  .kit-select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 300;
+    background: var(--warm-white);
+    border: 0.5px solid rgba(184,150,90,0.3);
+    color: var(--dark);
+    outline: none;
+    margin-bottom: 1.25rem;
+    cursor: pointer;
+    border-radius: 0;
+    -webkit-appearance: none;
+  }
+  .kit-textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 300;
+    background: var(--warm-white);
+    border: 0.5px solid rgba(184,150,90,0.3);
+    color: var(--dark);
+    outline: none;
+    resize: vertical;
+    min-height: 90px;
+    margin-bottom: 1.5rem;
+    border-radius: 0;
+    -webkit-appearance: none;
+  }
+  .kit-textarea:focus, .kit-select:focus { border-color: var(--gold); }
+
+  footer {
+    padding: 3rem;
+    border-top: 0.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    max-width: 1100px;
+    margin: 4rem auto 0;
+  }
+  .footer-logo { font-family: var(--font-display); font-size: 1rem; font-weight: 400; letter-spacing: 0.08em; color: var(--mid); }
+  .footer-handle { font-size: 0.7rem; letter-spacing: 0.15em; color: var(--muted); }
+  .footer-handle a { color: var(--gold); text-decoration: none; }
+  .footer-copy { font-size: 0.68rem; color: var(--muted); }
+
+  @media (max-width: 700px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+    .portfolio-item.large { grid-row: span 1; aspect-ratio: 4/5; }
+    .media-kit-box { grid-template-columns: 1fr; }
+    footer { padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Melissa Guzman</a>
+  <ul class="nav-links">
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#media-kit">Media Kit</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-ornament"></div>
+  <div class="hero-ornament-2"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Travel UGC Creator &nbsp;·&nbsp; Hotels &amp; Stays</p>
+    <h1 class="hero-title">Melissa<br><em>Guzman</em></h1>
+    <p class="hero-sub">Where luxury meets authentic storytelling</p>
+    <p class="hero-desc">
+      I create cinematic, scroll-stopping content for hotels, resorts, and unique stays —
+      turning beautiful spaces into aspirational experiences your guests dream about.
+    </p>
+    <div class="hero-cta-row">
+      <a href="#contact" class="btn-primary">Book a Collaboration</a>
+      <a href="#media-kit" class="btn-outline">View Media Kit</a>
+    </div>
+  </div>
+</div>
+
+<section id="about">
+  <p class="section-label">About</p>
+  <h2 class="section-title">Storytelling through<br><em>a luxury lens</em></h2>
+  <p class="section-body">
+    I partner with hotels, boutique properties, and unique Airbnbs to create content
+    that captures the feeling of a stay — not just the aesthetics. My work blends
+    aspirational visuals with authentic moments to inspire real bookings.
+  </p>
+  <div class="stats-row">
+    <div class="stat-box">
+      <div class="stat-num">50K+</div>
+      <div class="stat-label">Instagram Followers</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">8.4%</div>
+      <div class="stat-label">Avg. Engagement Rate</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">30+</div>
+      <div class="stat-label">Brand Partnerships</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">15+</div>
+      <div class="stat-label">Countries Covered</div>
+    </div>
+  </div>
+</section>
+
+<section id="portfolio" style="padding-top:0;">
+  <p class="section-label">Portfolio</p>
+  <h2 class="section-title">Selected <em>work</em></h2>
+  <p class="section-body">A curated selection of hotel and stay content — hover to explore.</p>
+  <div class="portfolio-grid">
+    <div class="portfolio-item large" style="background: linear-gradient(135deg, #D4C4B0 0%, #E8DDD0 50%, #C8B8A4 100%);">
+      <div class="portfolio-placeholder">
+        <div class="placeholder-icon">✦</div>
+        <div class="placeholder-tag">Hotel Suite</div>
+        <div class="placeholder-location">Santorini, Greece</div>
+      </div>
+      <div class="portfolio-overlay">
+        <div class="overlay-text">
+          <span class="overlay-title">Canaves Oia</span>
+          <span class="overlay-sub">Room Tour &nbsp;·&nbsp; 3-reel series</span>
+        </div>
+      </div>
+    </div>
+    <div class="portfolio-item" style="background: linear-gradient(160deg, #B0C4C0 0%, #C8D8D4 100%);">
+      <div class="portfolio-placeholder">
+        <div class="placeholder-icon">✦</div>
+        <div class="placeholder-tag">Boutique Stay</div>
+        <div class="placeholder-location">Amalfi Coast</div>
+      </div>
+      <div class="portfolio-overlay">
+        <div class="overlay-text">
+          <span class="overlay-title">Villa Rufolo</span>
+          <span class="overlay-sub">Morning Ritual &nbsp;·&nbsp; Reels</span>
+        </div>
+      </div>
+    </div>
+    <div class="portfolio-item" style="background: linear-gradient(160deg, #D8CCC0 0%, #EAE0D5 100%);">
+      <div class="portfolio-placeholder">
+        <div class="placeholder-icon">✦</div>
+        <div class="placeholder-tag">Airbnb</div>
+        <div class="placeholder-location">Tuscany, Italy</div>
+      </div>
+      <div class="portfolio-overlay">
+        <div class="overlay-text">
+          <span class="overlay-title">Villa Casanova</span>
+          <span class="overlay-sub">Full Weekend Stay</span>
+        </div>
+      </div>
+    </div>
+    <div class="portfolio-item" style="background: linear-gradient(160deg, #C4B8D0 0%, #D8D0E4 100%);">
+      <div class="portfolio-placeholder">
+        <div class="placeholder-icon">✦</div>
+        <div class="placeholder-tag">Resort</div>
+        <div class="placeholder-location">Maldives</div>
+      </div>
+      <div class="portfolio-overlay">
+        <div class="overlay-text">
+          <span class="overlay-title">Soneva Fushi</span>
+          <span class="overlay-sub">Overwater Villa</span>
+        </div>
+      </div>
+    </div>
+    <div class="portfolio-item" style="background: linear-gradient(160deg, #C0CCC4 0%, #D4E0D8 100%);">
+      <div class="portfolio-placeholder">
+        <div class="placeholder-icon">✦</div>
+        <div class="placeholder-tag">City Hotel</div>
+        <div class="placeholder-location">Paris, France</div>
+      </div>
+      <div class="portfolio-overlay">
+        <div class="overlay-text">
+          <span class="overlay-title">Hôtel Costes</span>
+          <span class="overlay-sub">Lifestyle Content</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services" style="padding-top: 0;">
+  <p class="section-label">What I Offer</p>
+  <h2 class="section-title">Content <em>packages</em></h2>
+  <p class="section-body">Tailored deliverables designed to elevate how your property looks and books online.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <div class="service-title">UGC Reels Package</div>
+      <div class="service-desc">3–5 short-form vertical videos capturing your property's best angles — lobby, suite, amenities, and lifestyle moments. Edited with trending audio, ready to post or repurpose as paid ads.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <div class="service-title">Photo Content Suite</div>
+      <div class="service-desc">20–30 high-quality, editorial-style stills of interiors, details, and curated lifestyle scenes. Perfect for websites, OTA listings, and social feeds.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <div class="service-title">Instagram Story Series</div>
+      <div class="service-desc">A sequenced, day-in-the-life story set — check-in, room reveal, amenities, and departure — designed to drive DM inquiries and save rates.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <div class="service-title">Full Stay Package</div>
+      <div class="service-desc">The complete experience: Reels, photos, and Stories delivered as a ready-to-use content library. Ideal for new openings, seasonal campaigns, or rebrands.</div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0; padding-bottom: 3rem;">
+  <p class="section-label">Past Collaborations</p>
+  <div class="brands-strip">
+    <div class="brand-pill">Marriott</div>
+    <div class="brand-pill">Airbnb Luxe</div>
+    <div class="brand-pill">Small Luxury Hotels</div>
+    <div class="brand-pill">Four Seasons</div>
+    <div class="brand-pill">Hyatt</div>
+    <div class="brand-pill">Independent Villas</div>
+  </div>
+</section>
+
+<section id="media-kit" style="padding-top:0;">
+  <p class="section-label">Media Kit &amp; Contact</p>
+  <h2 class="section-title">Let's create<br><em>together</em></h2>
+  <div class="media-kit-box">
+    <div class="kit-left">
+      <div>
+        <div class="kit-title">Media <em>Kit</em><br>2025</div>
+        <p class="kit-desc">Download my full media kit — featuring audience demographics, engagement breakdowns, past brand case studies, and rate card.</p>
+        <ul class="kit-includes">
+          <li>Audience demographics &amp; location breakdown</li>
+          <li>Engagement rate analysis</li>
+          <li>Past collaboration case studies</li>
+          <li>Content deliverables &amp; pricing</li>
+          <li>Contact &amp; booking info</li>
+        </ul>
+      </div>
+      <div style="margin-top: 2.5rem;">
+        <a href="#" class="btn-primary" style="display:inline-block; font-size:0.68rem;">Download Media Kit</a>
+      </div>
+    </div>
+    <div class="kit-right" id="contact">
+      <p style="font-family: var(--font-display); font-size:1.5rem; font-style:italic; color: var(--mid); margin-bottom:2rem;">Book a collaboration</p>
+      <label class="kit-form-label">Your name</label>
+      <input class="kit-input" type="text" placeholder="Jane Smith">
+      <label class="kit-form-label">Property / brand</label>
+      <input class="kit-input" type="text" placeholder="The Grand Hotel">
+      <label class="kit-form-label">Email</label>
+      <input class="kit-input" type="email" placeholder="jane@hotel.com">
+      <label class="kit-form-label">Package interest</label>
+      <select class="kit-select">
+        <option value="">Select a package...</option>
+        <option>UGC Reels Package</option>
+        <option>Photo Content Suite</option>
+        <option>Instagram Story Series</option>
+        <option>Full Stay Package</option>
+        <option>Custom / Let's talk</option>
+      </select>
+      <label class="kit-form-label">Tell me about your property</label>
+      <textarea class="kit-textarea" placeholder="Location, vibe, timeline..."></textarea>
+      <button class="btn-primary" style="width:100%; font-size:0.68rem;" onclick="handleSubmit(event)">Send Inquiry</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Melissa Guzman</div>
+  <div class="footer-handle">Instagram: <a href="https://instagram.com/melissuh.travels" target="_blank">@melissuh.travels</a></div>
+  <div class="footer-copy">© 2025 Melissa Guzman · Travel UGC Creator</div>
+</footer>
+
+<script>
+function handleSubmit(event) {
+  const btn = event.target;
+  btn.textContent = 'Message sent ✓';
+  btn.style.background = '#8A7F76';
+  setTimeout(() => {
+    btn.textContent = 'Send Inquiry';
+    btn.style.background = '';
+  }, 3000);
+}
+</script>
+
+</body>
+</html>
